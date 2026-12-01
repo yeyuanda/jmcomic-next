@@ -32,10 +32,9 @@ data class LocalSetting(
     val preferenceRecommendEnabled: Boolean = false,
     val apiList: List<String> = listOf(
         "https://www.cdnhth.club",
-        "https://www.cdnmhwscc.vip",
-        "https://www.jmapiproxyxxx.vip",
-        "https://www.cdnxxx-proxy.xyz",
-        "https://www.jmeadpoolcdn.life"
+        "https://www.cdngwc.net",
+        "https://www.cdngwc.club",
+        "https://www.cdnhjk.net",
     ),
     val api: String = apiList[0],
     // DoH is off by default. It can be started manually or restored on app startup.

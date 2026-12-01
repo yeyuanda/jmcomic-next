@@ -17,7 +17,11 @@ class TokenInterceptor(
 ) : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {
         val originalRequest: Request = chain.request()
-        val isBuiltin = localSettingManager.localSettingState.value.comicApiSource == "builtin"
+        // chapter_view_template 只校验官方 API 密钥（185Hcomic3PAPP7R），
+        // 内置模式回退到该 HTML 接口时必须使用官方模式 Token，否则会返回 TPERROR:10049(403)。
+        val isChapterHtmlRequest = originalRequest.url.encodedPath.endsWith("/chapter_view_template")
+        val isBuiltin = !isChapterHtmlRequest &&
+            localSettingManager.localSettingState.value.comicApiSource == "builtin"
 
         val timestamp: Long
         val token: String
