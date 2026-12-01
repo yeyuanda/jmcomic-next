@@ -135,6 +135,10 @@ class EmbeddedClientManager(
                 isDaemon = true
                 start()
             }
+        } else {
+            // JMComic-Api-Java v1.1.10+ 不再在构造函数中自动触发初始化，
+            // 必须显式调用 initializeAsync()，否则 JmDomainManager.getBestDomain() 会永久阻塞。
+            jmClient.initializeAsync()
         }
 
         return jmClient
